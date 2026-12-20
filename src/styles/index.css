@@ -121,6 +121,13 @@ html.theme-transitioning * {
     border-color 280ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
+html[data-theme-transition],
+html[data-theme-transition] *,
+html[data-theme-transition] *::before,
+html[data-theme-transition] *::after {
+  transition: none !important;
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
