@@ -123,8 +123,7 @@ html.theme-transitioning * {
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 420ms;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation: none;
   mix-blend-mode: normal;
 }
 
@@ -137,32 +136,28 @@ html.theme-transitioning * {
 }
 
 html[data-theme-transition="to-light"]::view-transition-new(root) {
-  animation-name: theme-wipe-down;
+  animation: theme-wipe-down 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 html[data-theme-transition="to-dark"]::view-transition-new(root) {
-  animation-name: theme-wipe-up;
+  animation: theme-wipe-up 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes theme-wipe-down {
   from {
     clip-path: inset(0 0 100% 0);
-    opacity: 0.72;
   }
   to {
     clip-path: inset(0 0 0 0);
-    opacity: 1;
   }
 }
 
 @keyframes theme-wipe-up {
   from {
     clip-path: inset(100% 0 0 0);
-    opacity: 0.72;
   }
   to {
     clip-path: inset(0 0 0 0);
-    opacity: 1;
   }
 }
 

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import type { ThemeMode } from "@/domain";
 
 const THEME_STORAGE_KEY = "buyer-portal-theme";
@@ -55,7 +56,9 @@ export function useTheme(): readonly [ThemeMode, () => void] {
     document.documentElement.setAttribute("data-theme-transition", directionAttr);
 
     const transition = document.startViewTransition(() => {
-      setTheme(next);
+      flushSync(() => {
+        setTheme(next);
+      });
       applyThemeToDocument(next);
     });
 
